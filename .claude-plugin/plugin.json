@@ -1,0 +1,12 @@
+{
+  "name": "dx-audit-skills",
+  "description": "Audits developer experience in a codebase (README, setup, scripts, contributing guide, env docs, error messages, tooling), scores onboarding friction, and reports findings or applies fixes.",
+  "author": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "homepage": "https://github.com/HermeticOrmus/dx-audit-skills",
+  "repository": "https://github.com/HermeticOrmus/dx-audit-skills",
+  "license": "MIT",
+  "keywords": ["developer-experience", "dx", "onboarding", "audit", "skills"]
+}
