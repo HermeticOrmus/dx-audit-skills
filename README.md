@@ -15,6 +15,8 @@
   <img src="https://img.shields.io/badge/Claude_Code-aa8142?style=flat-square&logo=anthropic&logoColor=white" alt="Claude Code" />
 </p>
 
+<p align="center"><a href="#install">Install with one line</a></p>
+
 ---
 
 ## The problem
@@ -48,6 +50,29 @@ Report-only is the default because applying changes a contributor never reviewed
 
 ## Install
 
+### With one line
+
+In Claude Code, as a plugin. This repository is its own marketplace with one plugin, `dx-audit-skills`:
+
+```bash
+claude plugin install dx-audit-skills --marketplace HermeticOrmus/dx-audit-skills
+```
+
+The skill then runs as `/dx-audit-skills:dx-audit`. `claude plugin validate` says the one-step line works on Claude Code 2.1.275 or later. On an older version, add the marketplace first:
+
+```bash
+claude plugin marketplace add HermeticOrmus/dx-audit-skills
+claude plugin install dx-audit-skills@dx-audit-skills
+```
+
+In any agent that the [`skills` CLI](https://skills.sh/docs) supports, into the current project:
+
+```bash
+npx skills add HermeticOrmus/dx-audit-skills
+```
+
+The manual ways below are the fallback.
+
 ### As a project CLAUDE.md
 
 Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository. Claude Code picks it up automatically. Merge with existing project instructions if any.
@@ -58,10 +83,12 @@ curl -o CLAUDE.md https://raw.githubusercontent.com/HermeticOrmus/dx-audit-skill
 
 ### As a Claude Code skill
 
-The same protocol is packaged as a skill under [`skills/dx-audit/`](skills/dx-audit/) for `~/.claude/skills/`. Copy or symlink the directory:
+The same protocol is packaged as a skill under [`skills/dx-audit/`](skills/dx-audit/) for `~/.claude/skills/`. Clone the repository and copy the directory:
 
 ```bash
-cp -r skills/dx-audit ~/.claude/skills/
+git clone https://github.com/HermeticOrmus/dx-audit-skills.git
+mkdir -p ~/.claude/skills
+cp -r dx-audit-skills/skills/dx-audit ~/.claude/skills/
 ```
 
 ### As a `/dx-audit` slash command
@@ -69,6 +96,7 @@ cp -r skills/dx-audit ~/.claude/skills/
 To invoke the audit as a slash command, drop the skill content into your commands directory:
 
 ```bash
+mkdir -p ~/.claude/commands
 curl -o ~/.claude/commands/dx-audit.md https://raw.githubusercontent.com/HermeticOrmus/dx-audit-skills/main/skills/dx-audit/SKILL.md
 ```
 

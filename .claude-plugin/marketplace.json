@@ -1,0 +1,15 @@
+{
+  "name": "dx-audit-skills",
+  "description": "One plugin: the dx-audit skill, which audits developer experience in a codebase and proposes fixes.",
+  "owner": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "plugins": [
+    {
+      "name": "dx-audit-skills",
+      "source": "./",
+      "description": "Audits developer experience in a codebase, scores onboarding friction, and reports findings or applies fixes."
+    }
+  ]
+}
